@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zoom Cafe - Menu</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(-45deg, #1b110b, #362013, #5c371d, #8c562b);
+      background-size: 400% 400%;
+      animation: gradientMove 12s ease infinite;
+      color: #fdf6ec;
+      margin: 0;
+      padding: 40px 20px;
+      min-height: 100vh;
+      text-align: center;
+      overflow-x: hidden;
+    }
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .glow-circle {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(85px);
+      z-index: -1;
+      opacity: 0.55;
+      animation: float 8s ease-in-out infinite alternate;
+    }
+    .circle-1 { width: 380px; height: 380px; background: #d49a52; top: -60px; left: -60px; }
+    .circle-2 { width: 420px; height: 420px; background: #a85c28; bottom: -90px; right: -70px; animation-delay: 3s; }
+    @keyframes float {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(35px, 45px) scale(1.15); }
+    }
+    .container {
+      max-width: 820px;
+      margin: auto;
+      background: rgba(28, 17, 11, 0.78);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(226, 180, 117, 0.25);
+      padding: 45px 36px;
+      border-radius: 26px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+    }
+    h1 { color: #e2b475; margin: 0 0 8px; font-size: 48px; letter-spacing: 4px; text-transform: uppercase; }
+    .subtitle { color: #d7c3ae; margin-bottom: 34px; font-size: 20px; }
+    .category-btn {
+      width: 100%;
+      background: rgba(226, 180, 117, 0.14);
+      color: #fdf6ec;
+      border: 2px solid #d49a52;
+      padding: 22px 28px;
+      font-size: 26px;
+      font-weight: bold;
+      border-radius: 16px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+    }
+    .category-btn:hover { background: rgba(212, 154, 82, 0.25); }
+    .sub-btn {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.06);
+      color: #e2b475;
+      border: 1px solid rgba(212, 154, 82, 0.5);
+      padding: 18px 22px;
+      font-size: 22px;
+      font-weight: bold;
+      border-radius: 14px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .sub-btn:hover { background: rgba(212, 154, 82, 0.18); }
+    .sub-space { margin-top: 18px; }
+    .arrow { transition: transform 0.3s ease; color: #e2b475; font-size: 22px; }
+    .open .arrow { transform: rotate(180deg); }
+    .accordion-panel {
+      display: none;
+      background: rgba(18, 11, 7, 0.65);
+      border-radius: 0 0 16px 16px;
+      padding: 22px;
+      margin-top: -4px;
+      border: 1px solid rgba(212, 154, 82, 0.4);
+      border-top: none;
+    }
+    .accordion-panel.show { display: block; }
+    .flavors-grid { display: none; padding-top: 18px; }
+    .flavors-grid.show { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 18px; }
+    .hot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 18px; padding-top: 8px; }
+    .item {
+      background: rgba(45, 28, 18, 0.65);
+      border: 1px solid rgba(212, 154, 82, 0.25);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 19px;
+    }
+    .drink-img {
+      width: 100%;
+      height: 190px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 2px solid #d49a52;
+      background-color: #362013;
+      margin-bottom: 12px;
+    }
+    .price { color: #e2b475; font-weight: bold; font-size: 20px; margin-top: 6px; }
+    .whatsapp-btn {
+      display: inline-block;
+      margin-top: 36px;
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      color: white;
+      padding: 18px 38px;
+      text-decoration: none;
+      border-radius: 14px;
+      font-weight: bold;
+      font-size: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="glow-circle circle-1"></div>
+  <div class="glow-circle circle-2"></div>
+
+  <div class="container">
+    <h1>Zoom Cafe</h1>
+    <p class="subtitle">Fresh Drinks & Shakes</p>
+
+    <!-- COLD DRINKS -->
+    <button class="category-btn" onclick="toggleMenu(this)">
+      <span>🧊 Cold Drinks</span>
+      <span class="arrow">▼</span>
+    </button>
+
+    <div class="accordion-panel">
+      <!-- MILKSHAKES -->
+      <button class="sub-btn" onclick="toggleMenu(this)">
+        <span>🥤 Milkshakes</span>
+        <span class="arrow">▼</span>
+      </button>
+      <div class="flavors-grid">
+        <div class="item"><img src="images/vanilla.jpg" class="drink-img"><span>Vanilla Milkshake</span><span class="price">25,000 SYP</span></div>
+        <div class="item"><img src="images/chocolate.jpg" class="drink-img"><span>Chocolate Milkshake</span><span class="price">25,000 SYP</span></div>
+        <div class="item"><img src="images/oreo.jpg" class="drink-img"><span>Oreo Milkshake</span><span class="price">30,000 SYP</span></div>
+        <div class="item"><img src="images/kinder.jpg" class="drink-img"><span>Kinder Milkshake</span><span class="price">35,000 SYP</span></div>
+        <div class="item"><img src="images/twix.jpg" class="drink-img"><span>Twix Milkshake</span><span class="price">32,000 SYP</span></div>
+        <div class="item"><img src="images/mars.jpg" class="drink-img"><span>Mars Milkshake</span><span class="price">32,000 SYP</span></div>
+        <div class="item"><img src="images/galaxy.jpg" class="drink-img"><span>Galaxy Milkshake</span><span class="price">32,000 SYP</span></div>
+      </div>
+
+      <!-- MOJITOS -->
+      <button class="sub-btn sub-space" onclick="toggleMenu(this)">
+        <span>🍹 Mojitos</span>
+        <span class="arrow">▼</span>
+      </button>
+      <div class="flavors-grid">
+        <div class="item"><img src="images//classic lemon mint.jpg" class="drink-img"><span>Classic Lemon Mint</span><span class="price">25,000 SYP</span></div>
+        <div class="item"><img src="images/strawberry.jpg" class="drink-img"><span>Strawberry Mojito</span><span class="price">25,000 SYP</span></div>
+        <div class="item"><img src="images/blue coracau.jpg" class="drink-img"><span>Blue Curacao Mojito</span><span class="price">25,000 SYP</span></div>
+        <div class="item"><img src="images/passion fruit.jpg" class="drink-img"><span>Passion Fruit Mojito</span><span class="price">25,000 SYP</span></div>
+        <div class="item"><img src="images/blue berry.jpg" class="drink-img"><span>Blueberry Mojito</span><span class="price">25,000 SYP</span></div>
+        <div class="item"><img src="images/peach.jpg" class="drink-img"><span>Peach Mojito</span><span class="price">25,000 SYP</span></div>
+        <div class="item"><img src="images/watermelon.jpg" class="drink-img"><span>Watermelon Mojito</span><span class="price">25,000 SYP</span></div>
+        <div class="item"><img src="images/pomegranate.jpg" class="drink-img"><span>Pomegranate Mojito</span><span class="price">25,000 SYP</span></div>
+      </div>
+    </div>
+
+    <!-- HOT DRINKS -->
+    <button class="category-btn" onclick="toggleMenu(this)">
+      <span>☕ Hot Drinks</span>
+      <span class="arrow">▼</span>
+    </button>
+    <div class="accordion-panel">
+      <div class="hot-grid">
+        <div class="item"><img src="images/esspresso.jpg" class="drink-img"><span>Espresso</span><span class="price">18,000 SYP</span></div>
+        <div class="item"><img src="images/ammericano.jpg" class="drink-img"><span>Americano</span><span class="price">20,000 SYP</span></div>
+        <div class="item"><img src="images/cappucino.jpg" class="drink-img"><span>Cappuccino</span><span class="price">22,000 SYP</span></div>
+        <div class="item"><img src="images/latte.jpg" class="drink-img"><span>Cafe Latte</span><span class="price">22,000 SYP</span></div>
+        <div class="item"><img src="images/hot spanish.jpg" class="drink-img"><span>Hot Spanish Latte</span><span class="price">25,000 SYP</span></div>
+        <div class="item"><img src="images/caramel machiatto.jpg" class="drink-img"><span>Caramel Macchiato</span><span class="price">26,000 SYP</span></div>
+        <div class="item"><img src="images/hot choco.jpg" class="drink-img"><span>Hot Chocolate</span><span class="price">25,000 SYP</span></div>
+        <div class="item"><img src="images/hot moccha.jpg" class="drink-img"><span>Hot Mocha</span><span class="price">25,000 SYP</span></div>
+        <div class="item"><img src="images/loyus latte.jpg" class="drink-img"><span>Hot Lotus Latte</span><span class="price">30,000 SYP</span></div>
+        <div class="item"><img src="images/pistachio.jpg" class="drink-img"><span>Hot Pistachio Latte</span><span class="price">32,000 SYP</span></div>
+      </div>
+    </div>
+
+    <a href="https://wa.me" class="whatsapp-btn">Order on WhatsApp</a>
+  </div>
+
+  <script>
+    function toggleMenu(button) {
+      button.classList.toggle("open");
+      button.nextElementSibling.classList.toggle("show");
+    }
+  </script>
+</body>
+</html>
