@@ -5,91 +5,101 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Zoom Cafe - Menu</title>
   <style>
-    body { font-family: 'Segoe UI', Arial, sans-serif; background: linear-gradient(-45deg, #1b110b, #362013, #5c371d, #8c562b); background-size: 400% 400%; animation: bgMove 12s ease infinite; color: #fdf6ec; margin: 0; padding: 40px 20px; min-height: 100vh; text-align: center; overflow-x: hidden; }
-    @keyframes bgMove { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
-    .glow { position: fixed; border-radius: 50%; filter: blur(85px); z-index: -1; opacity: 0.55; animation: float 8s ease-in-out infinite alternate; }
-    .c1 { width: 380px; height: 380px; background: #d49a52; top: -60px; left: -60px; }
-    .c2 { width: 420px; height: 420px; background: #a85c28; bottom: -90px; right: -70px; animation-delay: 3s; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: radial-gradient(circle at top, #18181f 0%, #09090c 100%); color: #f8f8fa; margin: 0; padding: 35px 18px; min-height: 100vh; text-align: center; overflow-x: hidden; }
+    .glow { position: fixed; border-radius: 50%; filter: blur(100px); z-index: -1; opacity: 0.35; animation: float 9s ease-in-out infinite alternate; }
+    .c1 { width: 400px; height: 400px; background: #ffd000; top: -80px; left: -80px; }
+    .c2 { width: 420px; height: 420px; background: #ff9900; bottom: -100px; right: -80px; animation-delay: 4s; }
     @keyframes float { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(35px, 45px) scale(1.15); } }
-    .container { max-width: 820px; margin: auto; background: rgba(28, 17, 11, 0.78); backdrop-filter: blur(14px); border: 1px solid rgba(226, 180, 117, 0.25); padding: 45px 36px 30px; border-radius: 26px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6); }
-    h1 { color: #e2b475; margin: 0 0 8px; font-size: 48px; letter-spacing: 4px; text-transform: uppercase; }
-    .subtitle { color: #d7c3ae; margin-bottom: 34px; font-size: 20px; }
+    .container { max-width: 840px; margin: auto; background: rgba(16, 16, 22, 0.85); backdrop-filter: blur(18px); border: 1px solid rgba(255, 208, 0, 0.3); padding: 0 0 32px; border-radius: 28px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85); overflow: hidden; }
+    .hero { background: linear-gradient(135deg, rgba(255, 208, 0, 0.16) 0%, rgba(16, 16, 22, 0.95) 100%); border-bottom: 1px solid rgba(255, 208, 0, 0.25); padding: 42px 24px 32px; }
+    .status-pill { display: inline-block; background: rgba(255, 208, 0, 0.12); border: 1px solid #ffd000; color: #ffd000; padding: 6px 16px; border-radius: 50px; font-size: 13px; font-weight: bold; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 14px; }
+    h1 { color: #ffffff; margin: 0 0 8px; font-size: 50px; letter-spacing: 5px; text-transform: uppercase; text-shadow: 0 0 22px rgba(255, 208, 0, 0.65); }
+    .subtitle { color: #ffd000; margin: 0 0 18px; font-size: 18px; letter-spacing: 2px; text-transform: uppercase; }
+    .badges { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+    .badge { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.15); padding: 8px 16px; border-radius: 12px; font-size: 14px; color: #dcdce5; }
+    .menu-body { padding: 24px 32px 0; }
     .cat-btn, .sub-btn { width: 100%; font-weight: bold; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: 0.3s ease; }
-    .cat-btn { background: rgba(226, 180, 117, 0.14); color: #fdf6ec; border: 2px solid #d49a52; padding: 22px 28px; font-size: 26px; border-radius: 16px; margin-top: 20px; }
-    .cat-btn:hover { background: rgba(212, 154, 82, 0.28); transform: translateY(-2px); }
-    .cat-btn.open { border-radius: 16px 16px 0 0; background: rgba(212, 154, 82, 0.28); }
-    .sub-btn { background: rgba(255, 255, 255, 0.06); color: #e2b475; border: 1px solid rgba(212, 154, 82, 0.5); padding: 18px 22px; font-size: 22px; border-radius: 14px; }
-    .sub-btn:hover { background: rgba(212, 154, 82, 0.2); }
+    .cat-btn { background: rgba(255, 208, 0, 0.08); color: #ffffff; border: 2px solid #ffd000; padding: 20px 26px; font-size: 24px; border-radius: 16px; margin-top: 20px; }
+    .cat-btn:hover { background: rgba(255, 208, 0, 0.18); transform: translateY(-2px); }
+    .cat-btn.open { border-radius: 16px 16px 0 0; background: rgba(255, 208, 0, 0.2); }
+    .sub-btn { background: rgba(255, 255, 255, 0.04); color: #ffd000; border: 1px solid rgba(255, 208, 0, 0.45); padding: 16px 22px; font-size: 21px; border-radius: 14px; }
+    .sub-btn:hover { background: rgba(255, 208, 0, 0.14); }
     .sub-space { margin-top: 18px; }
-    .arrow { transition: transform 0.4s ease; color: #e2b475; font-size: 22px; display: inline-block; }
+    .arrow { transition: transform 0.4s ease; color: #ffd000; font-size: 20px; display: inline-block; }
     .open .arrow { transform: rotate(180deg); }
-    .panel { display: none; background: rgba(18, 11, 7, 0.65); border-radius: 0 0 16px 16px; padding: 22px; margin-top: -2px; border: 1px solid rgba(212, 154, 82, 0.4); border-top: none; }
+    .panel { display: none; background: rgba(10, 10, 14, 0.75); border-radius: 0 0 16px 16px; padding: 22px; margin-top: -2px; border: 1px solid rgba(255, 208, 0, 0.35); border-top: none; }
     .panel.show { display: block; animation: fadeIn 0.35s ease; }
-    .grid { display: none; padding-top: 18px; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 18px; }
+    .grid { display: none; padding-top: 20px; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 18px; }
     .grid.show, .hot-grid { display: grid; animation: fadeIn 0.35s ease; }
     .hot-grid { padding-top: 8px; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 18px; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
-    .item { background: rgba(45, 28, 18, 0.65); border: 1px solid rgba(212, 154, 82, 0.25); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; align-items: center; font-size: 19px; transition: 0.25s ease; }
-    .item:hover { transform: translateY(-4px); border-color: #e2b475; }
-    .drink-img { width: 100%; height: 190px; border-radius: 12px; object-fit: cover; border: 2px solid #d49a52; background: #362013; margin-bottom: 12px; }
-    .price { color: #e2b475; font-weight: bold; font-size: 20px; margin-top: 6px; }
-    .qty-box { display: flex; align-items: center; gap: 14px; margin-top: 12px; background: rgba(18, 11, 7, 0.7); padding: 6px 14px; border-radius: 10px; border: 1px solid rgba(212, 154, 82, 0.35); }
-    .qty-btn { background: #d49a52; color: #1b110b; border: none; width: 30px; height: 30px; border-radius: 8px; font-size: 20px; font-weight: bold; cursor: pointer; }
-    .qty-btn:hover { background: #e2b475; }
-    .qty-num { font-weight: bold; font-size: 19px; min-width: 20px; }
-    .cart-box { margin-top: 32px; background: rgba(18, 11, 7, 0.85); border: 2px solid #d49a52; border-radius: 16px; padding: 20px; text-align: left; }
-    .cart-title { color: #e2b475; font-size: 22px; font-weight: bold; margin: 0 0 10px; text-align: center; }
-    .cart-list { color: #fdf6ec; font-size: 17px; line-height: 1.7; margin-bottom: 12px; }
-    .cart-total { color: #e2b475; font-size: 21px; font-weight: bold; border-top: 1px dashed rgba(212, 154, 82, 0.4); padding-top: 10px; text-align: center; }
-    .wa-btn { display: inline-block; margin-top: 22px; background: linear-gradient(135deg, #25D366, #128C7E); color: white; padding: 18px 38px; text-decoration: none; border-radius: 14px; font-weight: bold; font-size: 20px; border: none; cursor: pointer; }
-    .footer { margin-top: 35px; padding-top: 18px; border-top: 1px solid rgba(226, 180, 117, 0.2); color: #d7c3ae; font-size: 15px; }
-    .footer strong { color: #e2b475; }
+    .item { background: linear-gradient(180deg, rgba(30, 30, 40, 0.8) 0%, rgba(18, 18, 24, 0.9) 100%); border: 1px solid rgba(255, 208, 0, 0.22); border-radius: 20px; padding: 20px 14px; display: flex; flex-direction: column; align-items: center; font-size: 18px; transition: 0.25s ease; }
+    .item:hover { transform: translateY(-5px); border-color: #ffd000; }
+    .drink-img { width: 145px; height: 145px; border-radius: 50%; object-fit: cover; border: 3px solid #ffd000; box-shadow: 0 0 18px rgba(255, 208, 0, 0.35); background: #1e1e26; margin-bottom: 14px; }
+    .price { color: #ffd000; font-weight: bold; font-size: 19px; margin-top: 6px; }
+    .qty-box { display: flex; align-items: center; gap: 14px; margin-top: 14px; background: rgba(9, 9, 12, 0.85); padding: 6px 14px; border-radius: 50px; border: 1px solid rgba(255, 208, 0, 0.4); }
+    .qty-btn { background: #ffd000; color: #09090c; border: none; width: 28px; height: 28px; border-radius: 50%; font-size: 19px; font-weight: bold; cursor: pointer; }
+    .qty-btn:hover { background: #ffe45e; }
+    .qty-num { font-weight: bold; font-size: 18px; min-width: 20px; }
+    .cart-box { margin-top: 32px; background: rgba(10, 10, 14, 0.9); border: 2px solid #ffd000; border-radius: 18px; padding: 22px; text-align: left; }
+    .cart-title { color: #ffd000; font-size: 22px; font-weight: bold; margin: 0 0 10px; text-align: center; }
+    .cart-list { color: #f8f8fa; font-size: 17px; line-height: 1.7; margin-bottom: 12px; white-space: pre-line; }
+    .cart-total { color: #ffd000; font-size: 21px; font-weight: bold; border-top: 1px dashed rgba(255, 208, 0, 0.35); padding-top: 10px; text-align: center; }
+    .wa-btn { display: inline-block; margin-top: 24px; background: linear-gradient(135deg, #25D366, #128C7E); color: white; padding: 18px 38px; text-decoration: none; border-radius: 50px; font-weight: bold; font-size: 19px; }
+    .footer { margin-top: 35px; padding-top: 18px; border-top: 1px solid rgba(255, 208, 0, 0.18); color: #9a9aa8; font-size: 15px; }
+    .footer strong { color: #ffd000; }
   </style>
 </head>
 <body>
   <div class="glow c1"></div>
   <div class="glow c2"></div>
-
   <div class="container">
-    <h1>Zoom Cafe</h1>
-    <p class="subtitle">Fresh Drinks & Shakes</p>
-
-    <button class="cat-btn" onclick="toggle(this)"><span>🧊 Cold Drinks</span><span class="arrow">▼</span></button>
-    <div class="panel">
-      <button class="sub-btn" onclick="toggle(this)"><span>🥤 Milkshakes</span><span class="arrow">▼</span></button>
-      <div class="grid" id="shakes"></div>
-
-      <button class="sub-btn sub-space" onclick="toggle(this)"><span>🍹 Mojitos</span><span class="arrow">▼</span></button>
-      <div class="grid" id="mojitos"></div>
+    <div class="hero">
+      <div class="status-pill">● Open Daily</div>
+      <h1>Zoom Cafe</h1>
+      <p class="subtitle">Specialty Coffee, Shakes &amp; Mojitos</p>
+      <div class="badges">
+        <span class="badge">🕒 9:00 AM – 1:00 AM</span>
+        <span class="badge">📍 Latakia, Syria</span>
+        <span class="badge">⚡ Fast Table &amp; WhatsApp Order</span>
+      </div>
     </div>
-
-    <button class="cat-btn" onclick="toggle(this)"><span>☕ Hot Drinks</span><span class="arrow">▼</span></button>
-    <div class="panel">
-      <div class="hot-grid" id="hot"></div>
+    <div class="menu-body">
+      <button class="cat-btn" onclick="toggle(this)"><span>🧊 Cold Drinks</span><span class="arrow">▼</span></button>
+      <div class="panel">
+        <button class="sub-btn" onclick="toggle(this)"><span>🥤 Milkshakes</span><span class="arrow">▼</span></button>
+        <div class="grid" id="shakes"></div>
+        <button class="sub-btn sub-space" onclick="toggle(this)"><span>🍹 Mojitos</span><span class="arrow">▼</span></button>
+        <div class="grid" id="mojitos"></div>
+      </div>
+      <button class="cat-btn" onclick="toggle(this)"><span>☕ Hot Drinks</span><span class="arrow">▼</span></button>
+      <div class="panel"><div class="hot-grid" id="hot"></div></div>
+      <div class="cart-box">
+        <div class="cart-title">🛒 Your Order</div>
+        <div class="cart-list" id="cart-list">Tap + on any drink above to add it to your order.</div>
+        <div class="cart-total" id="cart-total">Total: 0 SYP</div>
+      </div>
+      <a id="wa-link" class="wa-btn" href="#" target="_blank">Send Order on WhatsApp</a>
+      <div class="footer">Designed &amp; Built by <strong>Majd Alkhayer</strong></div>
     </div>
-
-    <div class="cart-box">
-      <div class="cart-title">🛒 Your Order</div>
-      <div class="cart-list" id="cart-list">Tap + on any drink above to add it to your order.</div>
-      <div class="cart-total" id="cart-total">Total: 0 SYP</div>
-    </div>
-
-    <a id="wa-link" class="wa-btn" href="#" target="_blank">Send Order on WhatsApp</a>
-    <div class="footer">Designed & Built by <strong>Majd Alkhayer</strong></div>
   </div>
-
+  <script>
+    function toggle(btn) {
+      btn.classList.toggle("open");
+      btn.nextElementSibling.classList.toggle("show");
+    }
+  </script>
   <script>
     const waBase = "https://" + "wa.me/" + "963959475495";
-    const data = {
-      shakes: [["Vanilla Milkshake",25000,"vanilla.jpg"],["Chocolate Milkshake",25000,"chocolate.jpg"],["Oreo Milkshake",30000,"oreo.jpg"],["Kinder Milkshake",35000,"kinder.jpg"],["Twix Milkshake",32000,"twix.jpg"],["Mars Milkshake",32000,"mars.jpg"],["Galaxy Milkshake",32000,"galaxy.jpg"]],
-      mojitos: [["Classic Lemon Mint",25000,"classic lemon mint.jpg"],["Strawberry Mojito",25000,"strawberry.jpg"],["Blue Curacao Mojito",25000,"blue coracau.jpg"],["Passion Fruit Mojito",25000,"passion fruit.jpg"],["Blueberry Mojito",25000,"blue berry.jpg"],["Peach Mojito",25000,"peach.jpg"],["Watermelon Mojito",25000,"watermelon.jpg"],["Pomegranate Mojito",25000,"pomegranate.jpg"]],
-      hot: [["Espresso",18000,"esspresso.jpg"],["Americano",20000,"ammericano.jpg"],["Cappuccino",22000,"cappucino.jpg"],["Cafe Latte",22000,"latte.jpg"],["Hot Spanish Latte",25000,"hot spanish.jpg"],["Caramel Macchiato",26000,"caramel machiatto.jpg"],["Hot Chocolate",25000,"hot choco.jpg"],["Hot Mocha",25000,"hot moccha.jpg"],["Hot Lotus Latte",30000,"loyus latte.jpg"],["Hot Pistachio Latte",32000,"pistachio.jpg"]]
-    };
     const cart = {};
     const link = document.getElementById("wa-link");
     link.href = waBase + "?text=" + encodeURIComponent("Hello Zoom Cafe! I would like to place an order.");
 
-    Object.entries(data).forEach(([id, list]) => {
+    const shakes = [["Vanilla Milkshake",25000,"vanilla.jpg"],["Chocolate Milkshake",25000,"chocolate.jpg"],["Oreo Milkshake",30000,"oreo.jpg"],["Kinder Milkshake",35000,"kinder.jpg"],["Twix Milkshake",32000,"twix.jpg"],["Mars Milkshake",32000,"mars.jpg"],["Galaxy Milkshake",32000,"galaxy.jpg"]];
+    const mojitos = [["Classic Lemon Mint",25000,"classic lemon mint.jpg"],["Strawberry Mojito",25000,"strawberry.jpg"],["Blue Curacao Mojito",25000,"blue coracau.jpg"],["Passion Fruit Mojito",25000,"passion fruit.jpg"],["Blueberry Mojito",25000,"blue berry.jpg"],["Peach Mojito",25000,"peach.jpg"],["Watermelon Mojito",25000,"watermelon.jpg"],["Pomegranate Mojito",25000,"pomegranate.jpg"]];
+    const hot = [["Espresso",18000,"esspresso.jpg"],["Americano",20000,"ammericano.jpg"],["Cappuccino",22000,"cappucino.jpg"],["Cafe Latte",22000,"latte.jpg"],["Hot Spanish Latte",25000,"hot spanish.jpg"],["Caramel Macchiato",26000,"caramel machiatto.jpg"],["Hot Chocolate",25000,"hot choco.jpg"],["Hot Mocha",25000,"hot moccha.jpg"],["Hot Lotus Latte",30000,"loyus latte.jpg"],["Hot Pistachio Latte",32000,"pistachio.jpg"]];
+
+    function fill(id, list) {
       const box = document.getElementById(id);
       list.forEach(([name, price, img]) => {
         const el = document.createElement("div");
@@ -100,41 +110,12 @@
         b[1].onclick = () => add(name, price, 1, el);
         box.appendChild(el);
       });
-    });
-
-    function toggle(btn) {
-      btn.classList.toggle("open");
-      btn.nextElementSibling.classList.toggle("show");
     }
-
+    fill("shakes", shakes);
+    fill("mojitos", mojitos);
+    fill("hot", hot);
+  </script>
+  <script>
     function add(name, price, d, el) {
       if (!cart[name]) cart[name] = { q: 0, p: price };
       cart[name].q = Math.max(0, cart[name].q + d);
-      el.querySelector(".qty-num").innerText = cart[name].q;
-      if (!cart[name].q) delete cart[name];
-      const keys = Object.keys(cart);
-      const list = document.getElementById("cart-list");
-      const tot = document.getElementById("cart-total");
-
-      if (!keys.length) {
-        list.innerHTML = "Tap + on any drink above to add it to your order.";
-        tot.innerText = "Total: 0 SYP";
-        link.href = waBase + "?text=" + encodeURIComponent("Hello Zoom Cafe! I would like to place an order.");
-        return;
-      }
-
-      let html = "", sum = 0, msg = "Hello Zoom Cafe! I would like to order:\n";
-      keys.forEach(k => {
-        const s = cart[k].q * cart[k].p;
-        sum += s;
-        html += "• <b>" + cart[k].q + "x</b> " + k + " — " + s.toLocaleString() + " SYP<br>";
-        msg += "- " + cart[k].q + "x " + k + " (" + s.toLocaleString() + " SYP)\n";
-      });
-      msg += "\nTotal: " + sum.toLocaleString() + " SYP";
-      list.innerHTML = html;
-      tot.innerText = "Total: " + sum.toLocaleString() + " SYP";
-      link.href = waBase + "?text=" + encodeURIComponent(msg);
-    }
-  </script>
-</body>
-</html>
