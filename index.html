@@ -41,7 +41,7 @@
     .cart-title { color: #e2b475; font-size: 22px; font-weight: bold; margin: 0 0 10px; text-align: center; }
     .cart-list { color: #fdf6ec; font-size: 17px; line-height: 1.7; margin-bottom: 12px; }
     .cart-total { color: #e2b475; font-size: 21px; font-weight: bold; border-top: 1px dashed rgba(212, 154, 82, 0.4); padding-top: 10px; text-align: center; }
-    .wa-btn { display: inline-block; margin-top: 22px; background: linear-gradient(135deg, #25D366, #128C7E); color: white; padding: 18px 38px; border-radius: 14px; font-weight: bold; font-size: 20px; border: none; cursor: pointer; }
+    .wa-btn { display: inline-block; margin-top: 22px; background: linear-gradient(135deg, #25D366, #128C7E); color: white; padding: 18px 38px; text-decoration: none; border-radius: 14px; font-weight: bold; font-size: 20px; border: none; cursor: pointer; }
     .footer { margin-top: 35px; padding-top: 18px; border-top: 1px solid rgba(226, 180, 117, 0.2); color: #d7c3ae; font-size: 15px; }
     .footer strong { color: #e2b475; }
   </style>
@@ -74,17 +74,20 @@
       <div class="cart-total" id="cart-total">Total: 0 SYP</div>
     </div>
 
-    <button class="wa-btn" onclick="sendOrder()">Send Order on WhatsApp</button>
+    <a id="wa-link" class="wa-btn" href="#" target="_blank">Send Order on WhatsApp</a>
     <div class="footer">Designed & Built by <strong>Majd Alkhayer</strong></div>
   </div>
 
   <script>
+    const waBase = "https://" + "wa.me/" + "963959475495";
     const data = {
       shakes: [["Vanilla Milkshake",25000,"vanilla.jpg"],["Chocolate Milkshake",25000,"chocolate.jpg"],["Oreo Milkshake",30000,"oreo.jpg"],["Kinder Milkshake",35000,"kinder.jpg"],["Twix Milkshake",32000,"twix.jpg"],["Mars Milkshake",32000,"mars.jpg"],["Galaxy Milkshake",32000,"galaxy.jpg"]],
       mojitos: [["Classic Lemon Mint",25000,"classic lemon mint.jpg"],["Strawberry Mojito",25000,"strawberry.jpg"],["Blue Curacao Mojito",25000,"blue coracau.jpg"],["Passion Fruit Mojito",25000,"passion fruit.jpg"],["Blueberry Mojito",25000,"blue berry.jpg"],["Peach Mojito",25000,"peach.jpg"],["Watermelon Mojito",25000,"watermelon.jpg"],["Pomegranate Mojito",25000,"pomegranate.jpg"]],
       hot: [["Espresso",18000,"esspresso.jpg"],["Americano",20000,"ammericano.jpg"],["Cappuccino",22000,"cappucino.jpg"],["Cafe Latte",22000,"latte.jpg"],["Hot Spanish Latte",25000,"hot spanish.jpg"],["Caramel Macchiato",26000,"caramel machiatto.jpg"],["Hot Chocolate",25000,"hot choco.jpg"],["Hot Mocha",25000,"hot moccha.jpg"],["Hot Lotus Latte",30000,"loyus latte.jpg"],["Hot Pistachio Latte",32000,"pistachio.jpg"]]
     };
     const cart = {};
+    const link = document.getElementById("wa-link");
+    link.href = waBase + "?text=" + encodeURIComponent("Hello Zoom Cafe! I would like to place an order.");
 
     Object.entries(data).forEach(([id, list]) => {
       const box = document.getElementById(id);
@@ -112,23 +115,25 @@
       const keys = Object.keys(cart);
       const list = document.getElementById("cart-list");
       const tot = document.getElementById("cart-total");
-      if (!keys.length) { list.innerHTML = "Tap + on any drink above to add it to your order."; tot.innerText = "Total: 0 SYP"; return; }
-      let html = "", sum = 0;
-      keys.forEach(k => { const s = cart[k].q * cart[k].p; sum += s; html += "• <b>" + cart[k].q + "x</b> " + k + " — " + s.toLocaleString() + " SYP<br>"; });
+
+      if (!keys.length) {
+        list.innerHTML = "Tap + on any drink above to add it to your order.";
+        tot.innerText = "Total: 0 SYP";
+        link.href = waBase + "?text=" + encodeURIComponent("Hello Zoom Cafe! I would like to place an order.");
+        return;
+      }
+
+      let html = "", sum = 0, msg = "Hello Zoom Cafe! I would like to order:\n";
+      keys.forEach(k => {
+        const s = cart[k].q * cart[k].p;
+        sum += s;
+        html += "• <b>" + cart[k].q + "x</b> " + k + " — " + s.toLocaleString() + " SYP<br>";
+        msg += "- " + cart[k].q + "x " + k + " (" + s.toLocaleString() + " SYP)\n";
+      });
+      msg += "\nTotal: " + sum.toLocaleString() + " SYP";
       list.innerHTML = html;
       tot.innerText = "Total: " + sum.toLocaleString() + " SYP";
-    }
-
-    function sendOrder() {
-      const keys = Object.keys(cart);
-      let msg = "Hello Zoom Cafe! I would like to place an order.";
-      if (keys.length) {
-        let sum = 0;
-        msg = "Hello Zoom Cafe! I would like to order:\n";
-        keys.forEach(k => { const s = cart[k].q * cart[k].p; sum += s; msg += "- " + cart[k].q + "x " + k + " (" + s.toLocaleString() + " SYP)\n"; });
-        msg += "\nTotal: " + sum.toLocaleString() + " SYP";
-      }
-      window.open("https://wa.me" + encodeURIComponent(msg), "_blank");
+      link.href = waBase + "?text=" + encodeURIComponent(msg);
     }
   </script>
 </body>
