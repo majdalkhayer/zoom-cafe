@@ -51,8 +51,7 @@
   </style>
 </head>
 <body>
-  <div class="glow c1"></div>
-  <div class="glow c2"></div>
+  <div class="glow c1"></div><div class="glow c2"></div>
   <div class="container">
     <div class="hero">
       <div class="status-pill">● Open Daily</div>
@@ -83,39 +82,36 @@
       <div class="footer">Designed &amp; Built by <strong>Majd Alkhayer</strong></div>
     </div>
   </div>
-  <script>
-    function toggle(btn) {
-      btn.classList.toggle("open");
-      btn.nextElementSibling.classList.toggle("show");
+      <script>
+    const wa = "https://" + "wa.me/" + "963959475495", cart = {}, prices = {}, link = document.getElementById("wa-link");
+    link.href = wa + "?text=" + encodeURIComponent("Hello Zoom Cafe! I would like to place an order.");
+    const items = {
+      shakes: [["Vanilla Milkshake",25000,"vanilla.jpg"],["Chocolate Milkshake",25000,"chocolate.jpg"],["Oreo Milkshake",30000,"oreo.jpg"],["Kinder Milkshake",35000,"kinder.jpg"],["Twix Milkshake",32000,"twix.jpg"],["Mars Milkshake",32000,"mars.jpg"],["Galaxy Milkshake",32000,"galaxy.jpg"]],
+      mojitos: [["Classic Lemon Mint",25000,"classic lemon mint.jpg"],["Strawberry Mojito",25000,"strawberry.jpg"],["Blue Curacao Mojito",25000,"blue coracau.jpg"],["Passion Fruit Mojito",25000,"passion fruit.jpg"],["Blueberry Mojito",25000,"blue berry.jpg"],["Peach Mojito",25000,"peach.jpg"],["Watermelon Mojito",25000,"watermelon.jpg"],["Pomegranate Mojito",25000,"pomegranate.jpg"]],
+      hot: [["Espresso",18000,"esspresso.jpg"],["Americano",20000,"ammericano.jpg"],["Cappuccino",22000,"cappucino.jpg"],["Cafe Latte",22000,"latte.jpg"],["Hot Spanish Latte",25000,"hot spanish.jpg"],["Caramel Macchiato",26000,"caramel machiatto.jpg"],["Hot Chocolate",25000,"hot choco.jpg"],["Hot Mocha",25000,"hot moccha.jpg"],["Hot Lotus Latte",30000,"loyus latte.jpg"],["Hot Pistachio Latte",32000,"pistachio.jpg"]]
+    };
+    function toggle(b) { b.classList.toggle("open"); b.nextElementSibling.classList.toggle("show"); }
+    function updateCart() {
+      const keys = Object.keys(cart).filter(k => cart[k] > 0);
+      const list = document.getElementById("cart-list"), tot = document.getElementById("cart-total");
+      if (!keys.length) { list.textContent = "Tap + on any drink above to add it to your order."; tot.textContent = "Total: 0 SYP"; link.href = wa + "?text=" + encodeURIComponent("Hello Zoom Cafe! I would like to place an order."); return; }
+      let txt = "", sum = 0, msg = "Hello Zoom Cafe! I would like to order:\n";
+      keys.forEach(k => { const s = cart[k] * prices[k]; sum += s; txt += "• " + cart[k] + "x " + k + " — " + s.toLocaleString() + " SYP\n"; msg += "- " + cart[k] + "x " + k + " (" + s.toLocaleString() + " SYP)\n"; });
+      list.textContent = txt; tot.textContent = "Total: " + sum.toLocaleString() + " SYP";
+      link.href = wa + "?text=" + encodeURIComponent(msg + "\nTotal: " + sum.toLocaleString() + " SYP");
     }
-  </script>
-  <script>
-    const waBase = "https://" + "wa.me/" + "963959475495";
-    const cart = {};
-    const link = document.getElementById("wa-link");
-    link.href = waBase + "?text=" + encodeURIComponent("Hello Zoom Cafe! I would like to place an order.");
-
-    const shakes = [["Vanilla Milkshake",25000,"vanilla.jpg"],["Chocolate Milkshake",25000,"chocolate.jpg"],["Oreo Milkshake",30000,"oreo.jpg"],["Kinder Milkshake",35000,"kinder.jpg"],["Twix Milkshake",32000,"twix.jpg"],["Mars Milkshake",32000,"mars.jpg"],["Galaxy Milkshake",32000,"galaxy.jpg"]];
-    const mojitos = [["Classic Lemon Mint",25000,"classic lemon mint.jpg"],["Strawberry Mojito",25000,"strawberry.jpg"],["Blue Curacao Mojito",25000,"blue coracau.jpg"],["Passion Fruit Mojito",25000,"passion fruit.jpg"],["Blueberry Mojito",25000,"blue berry.jpg"],["Peach Mojito",25000,"peach.jpg"],["Watermelon Mojito",25000,"watermelon.jpg"],["Pomegranate Mojito",25000,"pomegranate.jpg"]];
-    const hot = [["Espresso",18000,"esspresso.jpg"],["Americano",20000,"ammericano.jpg"],["Cappuccino",22000,"cappucino.jpg"],["Cafe Latte",22000,"latte.jpg"],["Hot Spanish Latte",25000,"hot spanish.jpg"],["Caramel Macchiato",26000,"caramel machiatto.jpg"],["Hot Chocolate",25000,"hot choco.jpg"],["Hot Mocha",25000,"hot moccha.jpg"],["Hot Lotus Latte",30000,"loyus latte.jpg"],["Hot Pistachio Latte",32000,"pistachio.jpg"]];
-
-    function fill(id, list) {
+    Object.entries(items).forEach(([id, list]) => {
       const box = document.getElementById(id);
-      list.forEach(([name, price, img]) => {
-        const el = document.createElement("div");
-        el.className = "item";
-        el.innerHTML = `<img src="${img}" class="drink-img"><span>${name}</span><span class="price">${price.toLocaleString()} SYP</span><div class="qty-box"><button class="qty-btn">-</button><span class="qty-num">0</span><button class="qty-btn">+</button></div>`;
-        const b = el.querySelectorAll("button");
-        b[0].onclick = () => add(name, price, -1, el);
-        b[1].onclick = () => add(name, price, 1, el);
+      list.forEach(([n, p, img]) => {
+        prices[n] = p;
+        const el = document.createElement("div"); el.className = "item";
+        el.innerHTML = `<img src="${img}" class="drink-img"><span>${n}</span><span class="price">${p.toLocaleString()} SYP</span><div class="qty-box"><button class="qty-btn">-</button><span class="qty-num">0</span><button class="qty-btn">+</button></div>`;
+        const b = el.querySelectorAll("button"), num = el.querySelector(".qty-num");
+        b[0].onclick = () => { cart[n] = Math.max(0, (cart[n] || 0) - 1); num.textContent = cart[n]; updateCart(); };
+        b[1].onclick = () => { cart[n] = (cart[n] || 0) + 1; num.textContent = cart[n]; updateCart(); };
         box.appendChild(el);
       });
-    }
-    fill("shakes", shakes);
-    fill("mojitos", mojitos);
-    fill("hot", hot);
+    });
   </script>
-  <script>
-    function add(name, price, d, el) {
-      if (!cart[name]) cart[name] = { q: 0, p: price };
-      cart[name].q = Math.max(0, cart[name].q + d);
+</body>
+</html>
